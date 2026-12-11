@@ -49,6 +49,37 @@
       --accent-hover: #2563eb;
     }
 
+    @keyframes msgPop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(88, 101, 242, 0);
+      }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -63,6 +94,16 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    .topbar,
+    .server-rail,
+    .channel-sidebar,
+    .chat-header,
+    .composer,
+    .user-bar {
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     button, input, select {
@@ -78,11 +119,16 @@
       padding: 7px 12px;
       font-size: 13px;
       font-weight: 500;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
     }
 
     button:hover {
       background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: scale(0.96);
     }
 
     button.primary {
@@ -124,6 +170,7 @@
       background: rgba(88, 101, 242, 0.2);
       border: 1px solid rgba(88, 101, 242, 0.45);
       color: #c7ceff;
+      animation: pulseGlow 2.4s infinite;
     }
 
     .topbar-controls {
@@ -151,6 +198,11 @@
       color: var(--text-muted);
     }
 
+    .theme-btn:hover {
+      transform: none;
+      color: var(--text);
+    }
+
     .theme-btn.active {
       background: var(--bg-surface);
       color: var(--text);
@@ -174,6 +226,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .auth-card h1 {
@@ -203,6 +256,15 @@
       border-radius: 8px;
       padding: 9px 11px;
       font-size: 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .join-row input:focus,
+    .composer input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.18);
     }
 
     .auth-actions {
@@ -220,6 +282,7 @@
 
     .app-shell.active {
       display: flex;
+      animation: cardEnter 0.22s ease-out;
     }
 
     .server-rail {
@@ -248,11 +311,13 @@
       font-weight: 700;
       padding: 0;
       flex-shrink: 0;
+      animation: msgPop 0.2s ease-out;
     }
 
     .server-icon.active {
       background: var(--accent);
       border-color: var(--accent);
+      border-radius: 11px;
       color: #fff;
     }
 
@@ -287,6 +352,7 @@
       border-radius: 7px;
       padding: 6px 8px;
       font-size: 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .channel-list {
@@ -304,6 +370,10 @@
       border-color: transparent;
       color: var(--text-muted);
       padding: 7px 10px;
+    }
+
+    .channel-item:hover {
+      transform: translateX(2px);
     }
 
     .channel-item.active {
@@ -359,6 +429,11 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .msg.animate-in {
+      animation: msgPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .msg-meta {
@@ -396,11 +471,19 @@
       border-radius: 8px;
       padding: 9px 12px;
       font-size: 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .hint {
       font-size: 11px;
       color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -477,10 +560,10 @@
           code: "ORBIT-LABS",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Say hi, ask a question, or type /help for commands!" }
+              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs with smooth new animations. Say hi or type /help!" }
             ],
             updates: [
-              { author: "System", time: "Beta", text: "Theme switching (Dark, Onyx, Ash), invite codes, and Kairo commands are active." }
+              { author: "System", time: "Beta", text: "Smooth message pop-ins, theme fades, button press states, and Kairo commands are active." }
             ]
           }
         },
@@ -489,7 +572,7 @@
           code: "SYNTH-99",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "SYNTH-99 online! Ready to test some ideas?" }
+              { author: "Kairo", time: "Now", text: "SYNTH-99 online! Watch those messages glide in." }
             ]
           }
         },
@@ -498,7 +581,7 @@
           code: "SOLAR-01",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Solar 01 is live! What are we building today?" }
+              { author: "Kairo", time: "Now", text: "Solar 01 is live! Ready for motion." }
             ]
           }
         }
@@ -517,6 +600,8 @@
         activeServerCode: null,
         activeChannel: "general"
       };
+
+      let nextMsgId = 1;
 
       function pickRandom(list) {
         return list[Math.floor(Math.random() * list.length)];
@@ -557,24 +642,36 @@
         renderAll();
       }
 
+      function makeMessage(author, time, text, animate = true) {
+        return {
+          id: nextMsgId++,
+          author,
+          time,
+          text,
+          animate
+        };
+      }
+
       function joinOrCreateServer(rawValue) {
         const cleaned = (rawValue || "").trim();
         if (!cleaned) return;
         const upperCode = cleaned.toUpperCase();
 
         if (PRESET_SERVERS[upperCode] && !state.servers[upperCode]) {
-          state.servers[upperCode] = JSON.parse(JSON.stringify(PRESET_SERVERS[upperCode]));
+          const cloned = JSON.parse(JSON.stringify(PRESET_SERVERS[upperCode]));
+          Object.keys(cloned.channels).forEach((ch) => {
+            cloned.channels[ch] = cloned.channels[ch].map((m) =>
+              makeMessage(m.author, m.time, m.text, true)
+            );
+          });
+          state.servers[upperCode] = cloned;
         } else if (!state.servers[upperCode]) {
           state.servers[upperCode] = {
             name: cleaned,
             code: upperCode,
             channels: {
               general: [
-                {
-                  author: "Kairo",
-                  time: "Now",
-                  text: "Created " + cleaned + " (" + upperCode + "). Welcome in!"
-                }
+                makeMessage("Kairo", "Now", "Created " + cleaned + " (" + upperCode + "). Welcome in!", true)
               ]
             }
           };
@@ -703,7 +800,7 @@
           chTitleEl.textContent = "#general";
           codeBadgeEl.textContent = "";
           const info = document.createElement("div");
-          info.className = "msg";
+          info.className = "msg animate-in";
           info.innerHTML = '<div class="msg-text">Join a preset server using <strong>ORBIT-LABS</strong>, <strong>SYNTH-99</strong>, or <strong>SOLAR-01</strong>, or type a new server name and tap Join.</div>';
           msgsEl.appendChild(info);
           return;
@@ -734,7 +831,8 @@
 
         list.forEach((m) => {
           const item = document.createElement("div");
-          item.className = "msg";
+          item.className = "msg" + (m.animate ? " animate-in" : "");
+          m.animate = false;
 
           const meta = document.createElement("div");
           meta.className = "msg-meta";
@@ -758,7 +856,7 @@
           msgsEl.appendChild(item);
         });
 
-        msgsEl.scrollTop = msgsEl.scrollHeight;
+        msgsEl.scrollTo({ top: msgsEl.scrollHeight, behavior: "smooth" });
       }
 
       function renderAll() {
@@ -819,21 +917,17 @@
         const targetChannel = state.activeChannel;
         const replyText = generateKairoReply(text, state.user, targetChannel, server.name);
 
-        server.channels[targetChannel].push({
-          author: state.user || "Unknown",
-          time: "Just now",
-          text
-        });
+        server.channels[targetChannel].push(
+          makeMessage(state.user || "Unknown", "Just now", text, true)
+        );
 
         input.value = "";
         renderChannelsAndChat();
 
         window.setTimeout(() => {
-          server.channels[targetChannel].push({
-            author: "Kairo",
-            time: "Just now",
-            text: replyText
-          });
+          server.channels[targetChannel].push(
+            makeMessage("Kairo", "Just now", replyText, true)
+          );
           renderChannelsAndChat();
         }, 350);
       });
