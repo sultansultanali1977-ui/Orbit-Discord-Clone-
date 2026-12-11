@@ -606,7 +606,7 @@
     .settings-modal {
       width: 100%;
       max-width: 720px;
-      height: min(540px, 88dvh);
+      height: min(560px, 90dvh);
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -819,6 +819,82 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    /* Virtual Orbit Pro Credit Card UI */
+    .virtual-card {
+      background: linear-gradient(135deg, #312e81 0%, #6d28d9 52%, #db2777 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 26px rgba(109, 40, 217, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .virtual-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .card-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      opacity: 0.9;
+    }
+
+    .virtual-card-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .virtual-card-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .virtual-card-label {
+      opacity: 0.75;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .virtual-card-val {
+      font-weight: 600;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-error {
+      font-size: 12px;
+      color: #fca5a5;
+      display: none;
+    }
+
+    .card-error.visible {
+      display: block;
     }
 
     @media (max-width: 640px) {
@@ -1066,31 +1142,80 @@
             </div>
           </section>
 
-          <!-- Orbit Pro (NEW) Panel -->
+          <!-- Orbit Pro (NEW) Panel — Credit Card Checkout UI -->
           <section class="settings-panel" data-settings-panel="pro">
             <div class="pro-banner">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <strong>Orbit Pro</strong>
-                <span class="pill new-pill">NEW</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <strong>Orbit Pro</strong>
+                  <span class="pill new-pill">NEW</span>
+                </div>
+                <span style="font-weight:700;font-size:13px;">$4.99 / mo <span class="hint">(Simulated)</span></span>
               </div>
-              <p class="setting-row-desc">Upgrade your Orbit chat experience with a glowing Pro profile badge, priority Kairo responses, and custom profile flair.</p>
+              <p class="setting-row-desc">Unlock the glowing <code>PRO</code> chat badge, priority Kairo responses, and custom flair. Enter a test card below to unlock Orbit Pro!</p>
             </div>
 
-            <div class="setting-card">
-              <ul class="perk-list">
-                <li><strong>Orbit Pro Profile Badge:</strong> Display the gradient <code>PRO</code> badge next to your name in chat and Settings.</li>
-                <li><strong>Expanded Kairo Mode:</strong> Unlock extra Kairo commands like <code>/pro</code> and custom status flair.</li>
-                <li><strong>Custom Avatar Accent:</strong> Full access to custom profile colors and status lines.</li>
-              </ul>
+            <!-- Live Virtual Card Preview -->
+            <div class="virtual-card">
+              <div class="virtual-card-top">
+                <div class="card-chip"></div>
+                <span>ORBIT PRO PASS</span>
+              </div>
+              <div id="cardPreviewNumber" class="virtual-card-number">4242 •••• •••• 4242</div>
+              <div class="virtual-card-bottom">
+                <div>
+                  <div class="virtual-card-label">Cardholder</div>
+                  <div id="cardPreviewHolder" class="virtual-card-val">ORBIT MEMBER</div>
+                </div>
+                <div>
+                  <div class="virtual-card-label">Expires</div>
+                  <div id="cardPreviewExp" class="virtual-card-val">09/29</div>
+                </div>
+              </div>
             </div>
 
-            <div class="setting-card">
+            <!-- Credit Card Form (Visible when Pro is not yet active) -->
+            <form id="proCardForm" class="setting-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="setting-row-title">Credit Card Required</span>
+                <button type="button" id="fillDemoCardBtn" class="icon-btn">Fill Test Card</button>
+              </div>
+
+              <div class="field">
+                <label for="cardHolderInput">Cardholder Name</label>
+                <input id="cardHolderInput" type="text" placeholder="Name on card" maxlength="32" autocomplete="off" />
+              </div>
+
+              <div class="field">
+                <label for="cardNumberInput">Card Number</label>
+                <input id="cardNumberInput" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off" />
+              </div>
+
+              <div class="card-grid-2">
+                <div class="field">
+                  <label for="cardExpInput">Expiry (MM/YY)</label>
+                  <input id="cardExpInput" type="text" inputmode="numeric" placeholder="09/29" maxlength="5" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cardCvcInput">CVC</label>
+                  <input id="cardCvcInput" type="text" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="off" />
+                </div>
+              </div>
+
+              <div id="cardFormError" class="card-error">Please enter a valid 16-digit card number, expiry (MM/YY), and 3-digit CVC.</div>
+              <div class="hint">Simulated UI only — use <strong>Fill Test Card</strong> (4242...) instead of real banking info.</div>
+
+              <button type="submit" class="pro-btn">Unlock Orbit Pro with Card</button>
+            </form>
+
+            <!-- Active Pro Card Status (Visible once unlocked) -->
+            <div id="proActiveBox" class="setting-card" style="display:none;">
               <div class="setting-row">
                 <div class="setting-row-info">
-                  <div class="setting-row-title">Orbit Pro Membership (Beta Preview)</div>
-                  <div id="proStatusText" class="setting-row-desc">Try Orbit Pro free during Beta!</div>
+                  <div class="setting-row-title">Orbit Pro Active</div>
+                  <div id="proCardSummary" class="setting-row-desc">Billed to card ending in •••• 4242</div>
                 </div>
-                <button type="button" id="toggleProBtn" class="pro-btn">Activate Orbit Pro</button>
+                <button type="button" id="cancelProBtn">Remove Card / Cancel</button>
               </div>
             </div>
           </section>
@@ -1107,10 +1232,10 @@
           code: "ORBIT-LABS",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Tap Settings to customize your Profile, Orbit Plus App (ALPHA), or Orbit Pro (NEW)!" }
+              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Check out Orbit Pro (NEW) in Settings!" }
             ],
             updates: [
-              { author: "System", time: "Beta", text: "Settings is live with Profile, Account, Orbit Plus App (ALPHA), and Orbit Pro (NEW)." }
+              { author: "System", time: "Beta", text: "Settings now includes a virtual credit card checkout flow for Orbit Pro (NEW)." }
             ]
           }
         },
@@ -1150,6 +1275,7 @@
         avatarColor: "#5865f2",
         alphaJoined: false,
         proActive: false,
+        cardLast4: "",
         activeSettingsTab: "profile",
         servers: {},
         activeServerCode: null,
@@ -1176,6 +1302,36 @@
         } catch (_err) {
           // Ignore storage restrictions
         }
+      }
+
+      function formatCardNumber(raw) {
+        const digits = (raw || "").replace(/\D/g, "").slice(0, 16);
+        return digits.replace(/(.{4})/g, "$1 ").trim();
+      }
+
+      function formatExpiry(raw) {
+        const digits = (raw || "").replace(/\D/g, "").slice(0, 4);
+        if (digits.length <= 2) return digits;
+        return digits.slice(0, 2) + "/" + digits.slice(2);
+      }
+
+      function updateCardPreview() {
+        const holderVal = document.getElementById("cardHolderInput").value.trim();
+        const numDigits = document.getElementById("cardNumberInput").value.replace(/\D/g, "");
+        const expVal = document.getElementById("cardExpInput").value.trim();
+
+        const previewNum = document.getElementById("cardPreviewNumber");
+        if (numDigits.length >= 4) {
+          const first4 = numDigits.slice(0, 4);
+          const last4 = numDigits.slice(-4).padStart(4, "•");
+          previewNum.textContent = first4 + " •••• •••• " + last4;
+        } else {
+          previewNum.textContent = "4242 •••• •••• 4242";
+        }
+
+        document.getElementById("cardPreviewHolder").textContent =
+          (holderVal || state.user || "ORBIT MEMBER").toUpperCase();
+        document.getElementById("cardPreviewExp").textContent = expVal || "09/29";
       }
 
       function applyTheme(themeName) {
@@ -1233,16 +1389,20 @@
           ? "You're in! Orbit Plus App (ALPHA) badge is active on your profile."
           : "Not joined yet — enable Alpha preview to test early features.";
 
-        const proBtn = document.getElementById("toggleProBtn");
-        const proText = document.getElementById("proStatusText");
-        proBtn.textContent = state.proActive ? "Orbit Pro Active" : "Activate Orbit Pro";
-        proText.textContent = state.proActive
-          ? "Orbit Pro (NEW) is active! Your PRO badge is live in chat."
-          : "Try Orbit Pro free during Beta!";
+        const proForm = document.getElementById("proCardForm");
+        const proActiveBox = document.getElementById("proActiveBox");
+        proForm.style.display = state.proActive ? "none" : "flex";
+        proActiveBox.style.display = state.proActive ? "flex" : "none";
+        if (state.proActive) {
+          document.getElementById("proCardSummary").textContent =
+            "Orbit Pro is active! Billed to card ending in •••• " + (state.cardLast4 || "4242");
+        }
 
         document.querySelectorAll("#avatarColorSwatches .swatch").forEach((sw) => {
           sw.classList.toggle("active", sw.getAttribute("data-color") === state.avatarColor);
         });
+
+        updateCardPreview();
       }
 
       function setUser(userName, emailAddr) {
@@ -1348,8 +1508,8 @@
         if (lower === "/pro") {
           openSettings("pro");
           return state.proActive
-            ? "You already have Orbit Pro (NEW) active! Looking sharp with that PRO badge."
-            : "Opened Orbit Pro (NEW) in Settings so you can activate your Pro preview!";
+            ? "You already have Orbit Pro (NEW) active with card •••• " + (state.cardLast4 || "4242") + "!"
+            : "Opened Orbit Pro (NEW) — enter a test card to unlock your PRO badge!";
         }
 
         if (lower === "/ping" || lower === "ping") {
@@ -1571,8 +1731,54 @@
         syncProfileUI();
       });
 
-      document.getElementById("toggleProBtn").addEventListener("click", () => {
-        state.proActive = !state.proActive;
+      // Credit card inputs & live virtual card preview
+      document.getElementById("cardHolderInput").addEventListener("input", updateCardPreview);
+
+      document.getElementById("cardNumberInput").addEventListener("input", (e) => {
+        e.target.value = formatCardNumber(e.target.value);
+        updateCardPreview();
+      });
+
+      document.getElementById("cardExpInput").addEventListener("input", (e) => {
+        e.target.value = formatExpiry(e.target.value);
+        updateCardPreview();
+      });
+
+      document.getElementById("cardCvcInput").addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+      });
+
+      document.getElementById("fillDemoCardBtn").addEventListener("click", () => {
+        document.getElementById("cardHolderInput").value = state.user || "Orbit Tester";
+        document.getElementById("cardNumberInput").value = "4242 4242 4242 4242";
+        document.getElementById("cardExpInput").value = "09/29";
+        document.getElementById("cardCvcInput").value = "123";
+        document.getElementById("cardFormError").classList.remove("visible");
+        updateCardPreview();
+      });
+
+      document.getElementById("proCardForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const holder = document.getElementById("cardHolderInput").value.trim();
+        const digits = document.getElementById("cardNumberInput").value.replace(/\D/g, "");
+        const exp = document.getElementById("cardExpInput").value.trim();
+        const cvc = document.getElementById("cardCvcInput").value.replace(/\D/g, "");
+        const errEl = document.getElementById("cardFormError");
+
+        if (!holder || digits.length < 13 || !/^\d{2}\/\d{2}$/.test(exp) || cvc.length < 3) {
+          errEl.classList.add("visible");
+          return;
+        }
+
+        errEl.classList.remove("visible");
+        state.proActive = true;
+        state.cardLast4 = digits.slice(-4);
+        syncProfileUI();
+      });
+
+      document.getElementById("cancelProBtn").addEventListener("click", () => {
+        state.proActive = false;
+        state.cardLast4 = "";
         syncProfileUI();
       });
 
