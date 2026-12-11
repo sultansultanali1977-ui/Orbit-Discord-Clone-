@@ -59,7 +59,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg-app);
       color: var(--text);
-      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -137,4 +137,625 @@
       display: inline-flex;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius:
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .theme-btn.active {
+      background: var(--bg-surface);
+      color: var(--text);
+    }
+
+    .auth-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-card h1 {
+      font-size: 20px;
+    }
+
+    .auth-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .app-shell {
+      flex: 1;
+      display: none;
+      min-height: 0;
+    }
+
+    .app-shell.active {
+      display: flex;
+    }
+
+    .server-rail {
+      width: 68px;
+      background: var(--bg-rail);
+      border-right: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .server-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .server-icon.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .channel-sidebar {
+      width: 220px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .join-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .join-row input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .channel-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .channel-item {
+      text-align: left;
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+      padding: 7px 10px;
+    }
+
+    .channel-item.active {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .user-bar {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-rail);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chat-header {
+      height: 46px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .msg-author {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .msg-text {
+      font-size: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+    }
+
+    .composer input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Orbit</span>
+      <span class="beta-pill">BETA</span>
+    </div>
+    <div class="topbar-controls">
+      <div class="theme-group" role="group" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="dark">Dark</button>
+        <button type="button" class="theme-btn" data-theme-choice="onyx">Onyx</button>
+        <button type="button" class="theme-btn" data-theme-choice="ash">Ash</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="authScreen" class="auth-screen">
+    <form id="authForm" class="auth-card">
+      <h1>Welcome to Orbit</h1>
+      <p>Sign in with an email address or jump straight in as <strong>Unknown</strong>. Try invite codes <code>ORBIT-LABS</code>, <code>SYNTH-99</code>, or <code>SOLAR-01</code>.</p>
+      <div class="field">
+        <label for="emailInput">Email address (optional for guest)</label>
+        <input id="emailInput" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="auth-actions">
+        <button type="submit" class="primary">Sign In</button>
+        <button type="button" id="guestBtn">Continue as Unknown</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="appShell" class="app-shell">
+    <aside id="serverRail" class="server-rail" aria-label="Servers"></aside>
+
+    <aside class="channel-sidebar">
+      <div>
+        <div class="sidebar-header">
+          <strong id="activeServerTitle">No Server</strong>
+          <div class="join-row">
+            <input id="inviteInput" type="text" placeholder="Code or new name" />
+            <button type="button" id="joinBtn" class="primary">Join</button>
+          </div>
+          <span class="hint">Codes: ORBIT-LABS, SYNTH-99, SOLAR-01</span>
+        </div>
+        <div id="channelList" class="channel-list"></div>
+      </div>
+
+      <div class="user-bar">
+        <span id="currentUserLabel">Unknown</span>
+        <button type="button" id="signOutBtn">Exit</button>
+      </div>
+    </aside>
+
+    <section class="chat-area">
+      <div class="chat-header">
+        <span id="activeChannelTitle">#general</span>
+        <span id="activeCodeBadge" class="hint"></span>
+      </div>
+      <div id="messagesList" class="messages"></div>
+      <form id="composerForm" class="composer">
+        <input id="messageInput" type="text" placeholder="Send a message..." autocomplete="off" />
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const PRESET_SERVERS = {
+        "ORBIT-LABS": {
+          name: "Orbit Labs",
+          code: "ORBIT-LABS",
+          channels: {
+            general: [
+              { author: "Kairo", time: "Now", text: "Welcome to Orbit Labs. Type a message and I will reply." }
+            ],
+            updates: [
+              { author: "System", time: "Beta", text: "Theme switching (Dark, Onyx, Ash) and invite codes are active." }
+            ]
+          }
+        },
+        "SYNTH-99": {
+          name: "Synth 99",
+          code: "SYNTH-99",
+          channels: {
+            general: [
+              { author: "Kairo", time: "Now", text: "SYNTH-99 online. What are you testing today?" }
+            ]
+          }
+        },
+        "SOLAR-01": {
+          name: "Solar 01",
+          code: "SOLAR-01",
+          channels: {
+            general: [
+              { author: "Kairo", time: "Now", text: "Solar 01 channel #general is ready." }
+            ]
+          }
+        }
+      };
+
+      const state = {
+        theme: "dark",
+        user: null,
+        servers: {},
+        activeServerCode: null,
+        activeChannel: "general"
+      };
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_err) {
+          // Ignore storage restrictions in sandboxed/private views
+        }
+      }
+
+      function applyTheme(themeName) {
+        const valid = ["dark", "onyx", "ash"].includes(themeName) ? themeName : "dark";
+        state.theme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        safeWriteStorage("orbit_beta_theme", valid);
+        document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === valid);
+        });
+      }
+
+      function setUser(userName) {
+        state.user = userName;
+        document.getElementById("currentUserLabel").textContent = userName || "Unknown";
+        const signedIn = Boolean(userName);
+        document.getElementById("authScreen").style.display = signedIn ? "none" : "flex";
+        document.getElementById("appShell").classList.toggle("active", signedIn);
+        renderAll();
+      }
+
+      function joinOrCreateServer(rawValue) {
+        const cleaned = (rawValue || "").trim();
+        if (!cleaned) return;
+        const upperCode = cleaned.toUpperCase();
+
+        if (PRESET_SERVERS[upperCode] && !state.servers[upperCode]) {
+          state.servers[upperCode] = JSON.parse(JSON.stringify(PRESET_SERVERS[upperCode]));
+        } else if (!state.servers[upperCode]) {
+          state.servers[upperCode] = {
+            name: cleaned,
+            code: upperCode,
+            channels: {
+              general: [
+                {
+                  author: "Kairo",
+                  time: "Now",
+                  text: "Created " + cleaned + " (" + upperCode + "). Say hello!"
+                }
+              ]
+            }
+          };
+        }
+
+        state.activeServerCode = upperCode;
+        const channels = Object.keys(state.servers[upperCode].channels || {});
+        state.activeChannel = channels.includes("general") ? "general" : (channels[0] || "general");
+        renderAll();
+      }
+
+      function renderServerRail() {
+        const rail = document.getElementById("serverRail");
+        rail.innerHTML = "";
+
+        const codes = Object.keys(state.servers);
+        if (codes.length === 0) {
+          const empty = document.createElement("span");
+          empty.className = "hint";
+          empty.textContent = "0";
+          rail.appendChild(empty);
+          return;
+        }
+
+        codes.forEach((code) => {
+          const srv = state.servers[code];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "server-icon" + (code === state.activeServerCode ? " active" : "");
+          btn.textContent = srv.name.slice(0, 2).toUpperCase();
+          btn.title = srv.name;
+          btn.addEventListener("click", () => {
+            state.activeServerCode = code;
+            const chs = Object.keys(srv.channels || {});
+            state.activeChannel = chs.includes("general") ? "general" : (chs[0] || "general");
+            renderAll();
+          });
+          rail.appendChild(btn);
+        });
+      }
+
+      function renderChannelsAndChat() {
+        const server = state.activeServerCode ? state.servers[state.activeServerCode] : null;
+        const titleEl = document.getElementById("activeServerTitle");
+        const chListEl = document.getElementById("channelList");
+        const chTitleEl = document.getElementById("activeChannelTitle");
+        const codeBadgeEl = document.getElementById("activeCodeBadge");
+        const msgsEl = document.getElementById("messagesList");
+
+        chListEl.innerHTML = "";
+        msgsEl.innerHTML = "";
+
+        if (!server) {
+          titleEl.textContent = "No Servers Yet";
+          chTitleEl.textContent = "#general";
+          codeBadgeEl.textContent = "";
+          const info = document.createElement("div");
+          info.className = "msg";
+          info.innerHTML = '<div class="msg-text">Join a preset server using <strong>ORBIT-LABS</strong>, <strong>SYNTH-99</strong>, or <strong>SOLAR-01</strong>, or type a new server name and tap Join.</div>';
+          msgsEl.appendChild(info);
+          return;
+        }
+
+        titleEl.textContent = server.name;
+        codeBadgeEl.textContent = server.code;
+
+        const channelNames = Object.keys(server.channels || {});
+        if (!channelNames.includes(state.activeChannel)) {
+          state.activeChannel = channelNames[0] || "general";
+        }
+
+        channelNames.forEach((chName) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "channel-item" + (chName === state.activeChannel ? " active" : "");
+          btn.textContent = "# " + chName;
+          btn.addEventListener("click", () => {
+            state.activeChannel = chName;
+            renderChannelsAndChat();
+          });
+          chListEl.appendChild(btn);
+        });
+
+        chTitleEl.textContent = "# " + state.activeChannel;
+        const list = server.channels[state.activeChannel] || [];
+
+        list.forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "msg";
+
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+
+          const author = document.createElement("span");
+          author.className = "msg-author";
+          author.textContent = m.author;
+
+          const time = document.createElement("span");
+          time.textContent = m.time;
+
+          meta.appendChild(author);
+          meta.appendChild(time);
+
+          const text = document.createElement("div");
+          text.className = "msg-text";
+          text.textContent = m.text;
+
+          item.appendChild(meta);
+          item.appendChild(text);
+          msgsEl.appendChild(item);
+        });
+
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+
+      function renderAll() {
+        renderServerRail();
+        renderChannelsAndChat();
+      }
+
+      document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme-choice"));
+        });
+      });
+
+      document.getElementById("authForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("emailInput").value.trim();
+        const displayName = emailVal ? emailVal.split("@")[0] : "Unknown";
+        setUser(displayName);
+      });
+
+      document.getElementById("guestBtn").addEventListener("click", () => {
+        setUser("Unknown");
+      });
+
+      document.getElementById("signOutBtn").addEventListener("click", () => {
+        setUser(null);
+      });
+
+      document.getElementById("joinBtn").addEventListener("click", () => {
+        const input = document.getElementById("inviteInput");
+        joinOrCreateServer(input.value);
+        input.value = "";
+      });
+
+      document.getElementById("inviteInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          document.getElementById("joinBtn").click();
+        }
+      });
+
+      document.getElementById("composerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("messageInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        if (!state.activeServerCode) {
+          joinOrCreateServer("ORBIT-LABS");
+        }
+
+        const server = state.servers[state.activeServerCode];
+        if (!server) return;
+        if (!server.channels[state.activeChannel]) {
+          server.channels[state.activeChannel] = [];
+        }
+
+        server.channels[state.activeChannel].push({
+          author: state.user || "Unknown",
+          time: "Just now",
+          text
+        });
+
+        input.value = "";
+        renderChannelsAndChat();
+
+        window.setTimeout(() => {
+          server.channels[state.activeChannel].push({
+            author: "Kairo",
+            time: "Just now",
+            text: 'Heard "' + text + '" in #' + state.activeChannel + "."
+          });
+          renderChannelsAndChat();
+        }, 350);
+      });
+
+      applyTheme(safeReadStorage("orbit_beta_theme") || "dark");
+    })();
+  </script>
+</body>
+</html>
