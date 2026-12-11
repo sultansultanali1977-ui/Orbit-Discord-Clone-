@@ -72,6 +72,17 @@
       }
     }
 
+    @keyframes tabUnlock {
+      0% {
+        opacity: 0;
+        transform: translateX(-10px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
     @keyframes fadeIn {
       0% { opacity: 0; }
       100% { opacity: 1; }
@@ -290,7 +301,8 @@
     }
 
     .field input,
-    .field textarea {
+    .field textarea,
+    .field select {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -301,11 +313,12 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 76px;
     }
 
     .field input:focus,
     .field textarea:focus,
+    .field select:focus,
     .join-row input:focus,
     .composer input:focus {
       outline: none;
@@ -617,7 +630,7 @@
     }
 
     .settings-nav {
-      width: 215px;
+      width: 225px;
       background: var(--bg-rail);
       border-right: 1px solid var(--border);
       padding: 14px 10px;
@@ -647,6 +660,10 @@
       color: var(--text-muted);
       padding: 8px 10px;
       font-size: 13px;
+    }
+
+    .settings-tab.unlock-pop {
+      animation: tabUnlock 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .settings-tab:hover {
@@ -819,6 +836,39 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .rating-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rating-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      background: var(--bg-input);
+    }
+
+    .rating-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .feedback-toast {
+      background: rgba(35, 165, 90, 0.16);
+      border: 1px solid rgba(35, 165, 90, 0.45);
+      color: #86efac;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: none;
+      animation: msgPop 0.22s ease-out;
+    }
+
+    .feedback-toast.visible {
+      display: block;
     }
 
     /* Virtual Orbit Pro Credit Card UI */
@@ -1016,6 +1066,10 @@
           <span>Orbit Plus App</span>
           <span class="pill alpha-pill">ALPHA</span>
         </button>
+        <button type="button" id="feedbackNavTab" class="settings-tab" data-settings-tab="feedback" style="display:none;">
+          <span>Give Feedback</span>
+          <span class="pill alpha-pill">ALPHA</span>
+        </button>
         <button type="button" class="settings-tab" data-settings-tab="pro">
           <span>Orbit Pro</span>
           <span class="pill new-pill">NEW</span>
@@ -1120,26 +1174,71 @@
                 <strong>Orbit Plus App</strong>
                 <span class="pill alpha-pill">ALPHA</span>
               </div>
-              <p class="setting-row-desc">Early Alpha preview of the standalone Orbit Plus App experience—built for faster launch, multi-account switching, and an exclusive Alpha tester badge.</p>
+              <p class="setting-row-desc">Enable Orbit Plus App to unlock the Alpha tester badge and pop open the <strong>Give Feedback</strong> menu inside Settings.</p>
             </div>
 
             <div class="setting-card">
               <ul class="perk-list">
-                <li><strong>Standalone App Mode:</strong> Dedicated full-screen workspace with zero browser clutter.</li>
-                <li><strong>Quick Account Switcher:</strong> Hop between guest and named profiles in one tap.</li>
-                <li><strong>Alpha Tester Badge:</strong> Show off the golden <code>ALPHA</code> tag on your Orbit profile.</li>
+                <li><strong>Give Feedback Menu:</strong> Unlocks the dedicated <code>Give Feedback</code> tab right below this setting.</li>
+                <li><strong>Standalone App Mode:</strong> Early preview of the distraction-free Orbit Plus App shell.</li>
+                <li><strong>Alpha Tester Badge:</strong> Display the golden <code>ALPHA</code> tag on your Orbit profile.</li>
               </ul>
             </div>
 
             <div class="setting-card">
               <div class="setting-row">
                 <div class="setting-row-info">
-                  <div class="setting-row-title">Orbit Plus Alpha Preview</div>
-                  <div id="alphaStatusText" class="setting-row-desc">Not joined yet — enable Alpha preview to test early features.</div>
+                  <div class="setting-row-title">Orbit Plus App (ALPHA)</div>
+                  <div id="alphaStatusText" class="setting-row-desc">Disabled — tap Enable Orbit Plus App to unlock Give Feedback.</div>
                 </div>
-                <button type="button" id="toggleAlphaBtn" class="primary">Join Alpha</button>
+                <button type="button" id="toggleAlphaBtn" class="primary">Enable Orbit Plus App</button>
               </div>
             </div>
+          </section>
+
+          <!-- Give Feedback Panel (Unlocks when Orbit Plus App is enabled) -->
+          <section class="settings-panel" data-settings-panel="feedback">
+            <div class="alpha-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong>Give Feedback</strong>
+                <span class="pill alpha-pill">ALPHA</span>
+              </div>
+              <p class="setting-row-desc">Unlocked via <strong>Orbit Plus App</strong>! Share ideas, report a bug, or tell Kairo what to build next.</p>
+            </div>
+
+            <form id="feedbackForm" class="setting-card">
+              <div class="field">
+                <label for="feedbackCategory">Feedback Topic</label>
+                <select id="feedbackCategory">
+                  <option value="Feature Idea">Feature Idea</option>
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Kairo AI">Kairo AI</option>
+                  <option value="Orbit Plus App">Orbit Plus App (ALPHA)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>How is Orbit feeling so far?</label>
+                <div class="rating-row" id="feedbackRatingRow">
+                  <button type="button" class="rating-btn" data-rating="1">1 ★</button>
+                  <button type="button" class="rating-btn" data-rating="2">2 ★</button>
+                  <button type="button" class="rating-btn" data-rating="3">3 ★</button>
+                  <button type="button" class="rating-btn" data-rating="4">4 ★</button>
+                  <button type="button" class="rating-btn active" data-rating="5">5 ★</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="feedbackMessageInput">Your Feedback</label>
+                <textarea id="feedbackMessageInput" placeholder="Tell us what you think or what feature we should add next..." maxlength="300"></textarea>
+              </div>
+
+              <div id="feedbackToast" class="feedback-toast">Feedback sent! Kairo logged your note in Orbit.</div>
+
+              <div>
+                <button type="submit" class="primary">Send Feedback</button>
+              </div>
+            </form>
           </section>
 
           <!-- Orbit Pro (NEW) Panel — Credit Card Checkout UI -->
@@ -1232,10 +1331,10 @@
           code: "ORBIT-LABS",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Check out Orbit Pro (NEW) in Settings!" }
+              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Enable Orbit Plus App in Settings to unlock Give Feedback!" }
             ],
             updates: [
-              { author: "System", time: "Beta", text: "Settings now includes a virtual credit card checkout flow for Orbit Pro (NEW)." }
+              { author: "System", time: "Beta", text: "Enabling Orbit Plus App (ALPHA) now unlocks the Give Feedback tab inside Settings." }
             ]
           }
         },
@@ -1276,6 +1375,8 @@
         alphaJoined: false,
         proActive: false,
         cardLast4: "",
+        feedbackRating: "5",
+        feedbackLog: [],
         activeSettingsTab: "profile",
         servers: {},
         activeServerCode: null,
@@ -1355,7 +1456,7 @@
         }
       }
 
-      function syncProfileUI() {
+      function syncProfileUI(animateUnlock) {
         const displayName = state.user || "Unknown";
         const initial = displayName.slice(0, 1).toUpperCase() || "U";
 
@@ -1384,10 +1485,28 @@
 
         const alphaBtn = document.getElementById("toggleAlphaBtn");
         const alphaText = document.getElementById("alphaStatusText");
-        alphaBtn.textContent = state.alphaJoined ? "Alpha Active" : "Join Alpha";
+        const feedbackNavTab = document.getElementById("feedbackNavTab");
+
+        alphaBtn.textContent = state.alphaJoined ? "Disable Orbit Plus App" : "Enable Orbit Plus App";
+        alphaBtn.classList.toggle("primary", !state.alphaJoined);
         alphaText.textContent = state.alphaJoined
-          ? "You're in! Orbit Plus App (ALPHA) badge is active on your profile."
-          : "Not joined yet — enable Alpha preview to test early features.";
+          ? "Enabled! Give Feedback is now unlocked in the Settings sidebar."
+          : "Disabled — tap Enable Orbit Plus App to unlock Give Feedback.";
+
+        if (state.alphaJoined) {
+          const wasHidden = feedbackNavTab.style.display === "none";
+          feedbackNavTab.style.display = "flex";
+          if (animateUnlock || wasHidden) {
+            feedbackNavTab.classList.remove("unlock-pop");
+            void feedbackNavTab.offsetWidth;
+            feedbackNavTab.classList.add("unlock-pop");
+          }
+        } else {
+          feedbackNavTab.style.display = "none";
+          if (state.activeSettingsTab === "feedback") {
+            switchSettingsTab("plus");
+          }
+        }
 
         const proForm = document.getElementById("proCardForm");
         const proActiveBox = document.getElementById("proActiveBox");
@@ -1413,7 +1532,7 @@
         const signedIn = Boolean(userName);
         document.getElementById("authScreen").style.display = signedIn ? "none" : "flex";
         document.getElementById("appShell").classList.toggle("active", signedIn);
-        syncProfileUI();
+        syncProfileUI(false);
         renderAll();
       }
 
@@ -1422,7 +1541,7 @@
         document.getElementById("profileNameInput").value = state.user || "Unknown";
         document.getElementById("profileStatusInput").value = state.status || "";
         document.getElementById("profileBioInput").value = state.bio || "";
-        syncProfileUI();
+        syncProfileUI(false);
         switchSettingsTab(target);
         document.getElementById("settingsModal").classList.add("open");
       }
@@ -1432,11 +1551,15 @@
       }
 
       function switchSettingsTab(tabName) {
+        if (tabName === "feedback" && !state.alphaJoined) {
+          tabName = "plus";
+        }
         state.activeSettingsTab = tabName;
         const titles = {
           profile: "Profile",
           account: "Account",
           plus: "Orbit Plus App (ALPHA)",
+          feedback: "Give Feedback",
           pro: "Orbit Pro (NEW)"
         };
         document.getElementById("settingsHeading").textContent = titles[tabName] || "Settings";
@@ -1497,12 +1620,21 @@
         const who = userName || "Unknown";
 
         if (lower === "/help" || lower === "help" || lower === "commands") {
-          return "Kairo commands: /help, /ping, /joke, /roll, /theme <dark|onyx|ash>, /settings, /pro — or chat normally!";
+          return "Kairo commands: /help, /ping, /joke, /roll, /theme <dark|onyx|ash>, /settings, /feedback, /pro — or chat normally!";
         }
 
         if (lower === "/settings" || lower === "settings") {
           openSettings("profile");
           return "Opened Settings for you, " + who + "!";
+        }
+
+        if (lower === "/feedback") {
+          if (!state.alphaJoined) {
+            state.alphaJoined = true;
+            syncProfileUI(true);
+          }
+          openSettings("feedback");
+          return "Enabled Orbit Plus App (ALPHA) and opened Give Feedback for you, " + who + "!";
         }
 
         if (lower === "/pro") {
@@ -1561,7 +1693,7 @@
 
         return pickRandom([
           "Nice! \"" + clean + "\" sounds fun in #" + channelName + ".",
-          "Gotcha, " + who + " — \"" + clean + "\". Want to check out Orbit Pro in Settings or try /joke?",
+          "Gotcha, " + who + " — \"" + clean + "\". Want to check out Orbit Plus App in Settings or try /joke?",
           "I like that energy! \"" + clean + "\" — what's next for " + serverName + "?"
         ]);
       }
@@ -1707,7 +1839,7 @@
       document.querySelectorAll("#avatarColorSwatches .swatch").forEach((sw) => {
         sw.addEventListener("click", () => {
           state.avatarColor = sw.getAttribute("data-color");
-          syncProfileUI();
+          syncProfileUI(false);
         });
       });
 
@@ -1718,7 +1850,7 @@
         state.user = newName;
         state.status = newStatus;
         state.bio = newBio;
-        syncProfileUI();
+        syncProfileUI(false);
         closeSettings();
       });
 
@@ -1728,7 +1860,51 @@
 
       document.getElementById("toggleAlphaBtn").addEventListener("click", () => {
         state.alphaJoined = !state.alphaJoined;
-        syncProfileUI();
+        syncProfileUI(state.alphaJoined);
+      });
+
+      // Give Feedback rating & submit
+      document.querySelectorAll("#feedbackRatingRow .rating-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.feedbackRating = btn.getAttribute("data-rating") || "5";
+          document.querySelectorAll("#feedbackRatingRow .rating-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+        });
+      });
+
+      document.getElementById("feedbackForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("feedbackCategory").value;
+        const msgInput = document.getElementById("feedbackMessageInput");
+        const note = msgInput.value.trim();
+        if (!note) return;
+
+        state.feedbackLog.push({
+          category,
+          rating: state.feedbackRating,
+          note
+        });
+
+        const toast = document.getElementById("feedbackToast");
+        toast.textContent = "Feedback sent (" + state.feedbackRating + "★ • " + category + ")! Thanks for helping shape Orbit.";
+        toast.classList.add("visible");
+        msgInput.value = "";
+
+        if (state.activeServerCode && state.servers[state.activeServerCode]) {
+          const srv = state.servers[state.activeServerCode];
+          const targetCh = srv.channels.updates ? "updates" : state.activeChannel;
+          srv.channels[targetCh].push(
+            makeMessage(
+              "Kairo",
+              "Just now",
+              "New Alpha Feedback (" + state.feedbackRating + "★ • " + category + ") from " + (state.user || "Unknown") + ": \"" + note + "\"",
+              true,
+              false
+            )
+          );
+          renderChannelsAndChat();
+        }
       });
 
       // Credit card inputs & live virtual card preview
@@ -1773,13 +1949,13 @@
         errEl.classList.remove("visible");
         state.proActive = true;
         state.cardLast4 = digits.slice(-4);
-        syncProfileUI();
+        syncProfileUI(false);
       });
 
       document.getElementById("cancelProBtn").addEventListener("click", () => {
         state.proActive = false;
         state.cardLast4 = "";
-        syncProfileUI();
+        syncProfileUI(false);
       });
 
       document.getElementById("accountSwitchBtn").addEventListener("click", () => {
@@ -1851,7 +2027,7 @@
 
       applyTheme(safeReadStorage("orbit_beta_theme") || "dark");
       applyMotion(safeReadStorage("orbit_beta_motion") !== "off");
-      syncProfileUI();
+      syncProfileUI(false);
     })();
   </script>
 </body>
