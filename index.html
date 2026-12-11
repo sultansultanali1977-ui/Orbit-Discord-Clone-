@@ -19,6 +19,7 @@
       --accent-hover: #4752c4;
       --online: #23a55a;
       --warn: #f0b232;
+      --pro: #a855f7;
     }
 
     html[data-theme="onyx"] {
@@ -71,6 +72,11 @@
       }
     }
 
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
     @keyframes pulseGlow {
       0%, 100% {
         box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.35);
@@ -97,6 +103,13 @@
       transition: background-color 0.25s ease, color 0.2s ease;
     }
 
+    html[data-motion="off"] *,
+    html[data-motion="off"] *::before,
+    html[data-motion="off"] *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
     .topbar,
     .server-rail,
     .channel-sidebar,
@@ -106,7 +119,7 @@
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    button, input, select {
+    button, input, select, textarea {
       font-family: inherit;
       color: inherit;
     }
@@ -142,6 +155,13 @@
       border-color: var(--accent-hover);
     }
 
+    button.pro-btn {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      border-color: transparent;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
     .topbar {
       height: 48px;
       background: var(--bg-rail);
@@ -162,15 +182,34 @@
       font-size: 15px;
     }
 
-    .beta-pill {
-      font-size: 11px;
-      font-weight: 600;
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       padding: 2px 7px;
       border-radius: 999px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .beta-pill {
       background: rgba(88, 101, 242, 0.2);
       border: 1px solid rgba(88, 101, 242, 0.45);
       color: #c7ceff;
       animation: pulseGlow 2.4s infinite;
+    }
+
+    .alpha-pill {
+      background: rgba(240, 178, 50, 0.16);
+      border: 1px solid rgba(240, 178, 50, 0.45);
+      color: #ffd57e;
+    }
+
+    .new-pill {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.28));
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      color: #f3d0ff;
     }
 
     .topbar-controls {
@@ -250,7 +289,8 @@
       color: var(--text-muted);
     }
 
-    .field input {
+    .field input,
+    .field textarea {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -259,7 +299,13 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .field textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
     .field input:focus,
+    .field textarea:focus,
     .join-row input:focus,
     .composer input:focus {
       outline: none;
@@ -322,7 +368,7 @@
     }
 
     .channel-sidebar {
-      width: 220px;
+      width: 230px;
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
       display: flex;
@@ -390,6 +436,66 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font-size: 12px;
+    }
+
+    .user-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .user-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-status-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 6px 8px;
       font-size: 12px;
     }
 
@@ -479,10 +585,261 @@
       color: var(--text-muted);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+    /* Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .settings-modal {
+      width: 100%;
+      max-width: 720px;
+      height: min(540px, 88dvh);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: cardEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settings-nav {
+      width: 215px;
+      background: var(--bg-rail);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .settings-nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 10px 4px;
+    }
+
+    .settings-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .settings-tab:hover {
+      background: var(--bg-surface);
+      color: var(--text);
+      transform: none;
+    }
+
+    .settings-tab.active {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .settings-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 8px;
+    }
+
+    .settings-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .settings-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .settings-header h2 {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-content {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: msgPop 0.2s ease-out;
+    }
+
+    .settings-panel.active {
+      display: flex;
+    }
+
+    .setting-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setting-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .setting-row-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .setting-row-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .profile-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .preview-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+    }
+
+    .swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .perk-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .perk-list li strong {
+      color: var(--text);
+    }
+
+    .pro-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(236, 72, 153, 0.18));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alpha-banner {
+      background: linear-gradient(135deg, rgba(240, 178, 50, 0.16), rgba(88, 101, 242, 0.16));
+      border: 1px solid rgba(240, 178, 50, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .settings-modal {
+        flex-direction: column;
+        height: 90dvh;
+      }
+      .settings-nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px;
+      }
+      .settings-nav-label,
+      .settings-divider {
+        display: none;
+      }
+      .settings-tab {
+        white-space: nowrap;
       }
     }
   </style>
@@ -491,7 +848,7 @@
   <header class="topbar">
     <div class="brand">
       <span>Orbit</span>
-      <span class="beta-pill">BETA</span>
+      <span class="pill beta-pill">BETA</span>
     </div>
     <div class="topbar-controls">
       <div class="theme-group" role="group" aria-label="Theme switcher">
@@ -499,6 +856,7 @@
         <button type="button" class="theme-btn" data-theme-choice="onyx">Onyx</button>
         <button type="button" class="theme-btn" data-theme-choice="ash">Ash</button>
       </div>
+      <button type="button" id="topSettingsBtn" class="icon-btn">Settings</button>
     </div>
   </header>
 
@@ -534,8 +892,20 @@
       </div>
 
       <div class="user-bar">
-        <span id="currentUserLabel">Unknown</span>
-        <button type="button" id="signOutBtn">Exit</button>
+        <div class="user-identity">
+          <div id="userAvatarBadge" class="mini-avatar">U</div>
+          <div class="user-meta-stack">
+            <div class="user-name-row">
+              <span id="currentUserLabel" class="user-name-text">Unknown</span>
+              <span id="proMiniBadge" class="pill new-pill" style="display:none;">PRO</span>
+            </div>
+            <span id="currentStatusLabel" class="user-status-sub">Online on Orbit</span>
+          </div>
+        </div>
+        <div class="user-bar-actions">
+          <button type="button" id="sidebarSettingsBtn" class="icon-btn" title="Settings">Settings</button>
+          <button type="button" id="signOutBtn" class="icon-btn">Exit</button>
+        </div>
       </div>
     </aside>
 
@@ -552,6 +922,183 @@
     </section>
   </main>
 
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="settings-modal">
+      <nav class="settings-nav" aria-label="Settings sections">
+        <div class="settings-nav-label">User Settings</div>
+        <button type="button" class="settings-tab active" data-settings-tab="profile">
+          <span>Profile</span>
+        </button>
+        <button type="button" class="settings-tab" data-settings-tab="account">
+          <span>Account</span>
+        </button>
+
+        <div class="settings-divider"></div>
+        <div class="settings-nav-label">Orbit Extras</div>
+        <button type="button" class="settings-tab" data-settings-tab="plus">
+          <span>Orbit Plus App</span>
+          <span class="pill alpha-pill">ALPHA</span>
+        </button>
+        <button type="button" class="settings-tab" data-settings-tab="pro">
+          <span>Orbit Pro</span>
+          <span class="pill new-pill">NEW</span>
+        </button>
+      </nav>
+
+      <div class="settings-body">
+        <div class="settings-header">
+          <h2 id="settingsHeading">Profile</h2>
+          <button type="button" id="closeSettingsBtn">Done</button>
+        </div>
+
+        <div class="settings-content">
+          <!-- Profile Panel -->
+          <section class="settings-panel active" data-settings-panel="profile">
+            <div class="profile-preview">
+              <div id="previewAvatar" class="preview-avatar">U</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;font-weight:700;">
+                  <span id="previewName">Unknown</span>
+                  <span id="previewProTag" class="pill new-pill" style="display:none;">PRO</span>
+                  <span id="previewAlphaTag" class="pill alpha-pill" style="display:none;">ALPHA</span>
+                </div>
+                <div id="previewStatus" class="hint" style="margin-top:2px;">Online on Orbit</div>
+                <div id="previewBio" class="hint" style="margin-top:4px;">Exploring Orbit Beta!</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="profileNameInput">Display Name</label>
+              <input id="profileNameInput" type="text" placeholder="Your display name" maxlength="24" />
+            </div>
+
+            <div class="field">
+              <label for="profileStatusInput">Custom Status</label>
+              <input id="profileStatusInput" type="text" placeholder="What are you up to?" maxlength="40" />
+            </div>
+
+            <div class="field">
+              <label for="profileBioInput">About Me</label>
+              <textarea id="profileBioInput" placeholder="Write a short bio..." maxlength="120"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Avatar Color</label>
+              <div class="color-swatches" id="avatarColorSwatches">
+                <button type="button" class="swatch active" data-color="#5865f2" style="background:#5865f2;" aria-label="Blurple"></button>
+                <button type="button" class="swatch" data-color="#23a55a" style="background:#23a55a;" aria-label="Green"></button>
+                <button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899;" aria-label="Pink"></button>
+                <button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b;" aria-label="Amber"></button>
+                <button type="button" class="swatch" data-color="#06b6d4" style="background:#06b6d4;" aria-label="Cyan"></button>
+                <button type="button" class="swatch" data-color="#8b5cf6" style="background:#8b5cf6;" aria-label="Violet"></button>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" id="saveProfileBtn" class="primary">Save Profile</button>
+            </div>
+          </section>
+
+          <!-- Account Panel -->
+          <section class="settings-panel" data-settings-panel="account">
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <div class="setting-row-title">Signed-In Account</div>
+                  <div id="accountEmailDisplay" class="setting-row-desc">Guest session (Unknown)</div>
+                </div>
+                <button type="button" id="accountSwitchBtn">Switch / Sign Out</button>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <div class="setting-row-title">Appearance Theme</div>
+                  <div class="setting-row-desc">Choose between Dark, Onyx, or Ash.</div>
+                </div>
+                <div class="theme-group">
+                  <button type="button" class="theme-btn" data-theme-choice="dark">Dark</button>
+                  <button type="button" class="theme-btn" data-theme-choice="onyx">Onyx</button>
+                  <button type="button" class="theme-btn" data-theme-choice="ash">Ash</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <div class="setting-row-title">Smooth Animations</div>
+                  <div class="setting-row-desc">Animate message pop-ins, cards, and theme transitions.</div>
+                </div>
+                <button type="button" id="toggleMotionBtn" class="primary">Enabled</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Orbit Plus App (ALPHA) Panel -->
+          <section class="settings-panel" data-settings-panel="plus">
+            <div class="alpha-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong>Orbit Plus App</strong>
+                <span class="pill alpha-pill">ALPHA</span>
+              </div>
+              <p class="setting-row-desc">Early Alpha preview of the standalone Orbit Plus App experience—built for faster launch, multi-account switching, and an exclusive Alpha tester badge.</p>
+            </div>
+
+            <div class="setting-card">
+              <ul class="perk-list">
+                <li><strong>Standalone App Mode:</strong> Dedicated full-screen workspace with zero browser clutter.</li>
+                <li><strong>Quick Account Switcher:</strong> Hop between guest and named profiles in one tap.</li>
+                <li><strong>Alpha Tester Badge:</strong> Show off the golden <code>ALPHA</code> tag on your Orbit profile.</li>
+              </ul>
+            </div>
+
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <div class="setting-row-title">Orbit Plus Alpha Preview</div>
+                  <div id="alphaStatusText" class="setting-row-desc">Not joined yet — enable Alpha preview to test early features.</div>
+                </div>
+                <button type="button" id="toggleAlphaBtn" class="primary">Join Alpha</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Orbit Pro (NEW) Panel -->
+          <section class="settings-panel" data-settings-panel="pro">
+            <div class="pro-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong>Orbit Pro</strong>
+                <span class="pill new-pill">NEW</span>
+              </div>
+              <p class="setting-row-desc">Upgrade your Orbit chat experience with a glowing Pro profile badge, priority Kairo responses, and custom profile flair.</p>
+            </div>
+
+            <div class="setting-card">
+              <ul class="perk-list">
+                <li><strong>Orbit Pro Profile Badge:</strong> Display the gradient <code>PRO</code> badge next to your name in chat and Settings.</li>
+                <li><strong>Expanded Kairo Mode:</strong> Unlock extra Kairo commands like <code>/pro</code> and custom status flair.</li>
+                <li><strong>Custom Avatar Accent:</strong> Full access to custom profile colors and status lines.</li>
+              </ul>
+            </div>
+
+            <div class="setting-card">
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <div class="setting-row-title">Orbit Pro Membership (Beta Preview)</div>
+                  <div id="proStatusText" class="setting-row-desc">Try Orbit Pro free during Beta!</div>
+                </div>
+                <button type="button" id="toggleProBtn" class="pro-btn">Activate Orbit Pro</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const PRESET_SERVERS = {
@@ -560,10 +1107,10 @@
           code: "ORBIT-LABS",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs with smooth new animations. Say hi or type /help!" }
+              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Tap Settings to customize your Profile, Orbit Plus App (ALPHA), or Orbit Pro (NEW)!" }
             ],
             updates: [
-              { author: "System", time: "Beta", text: "Smooth message pop-ins, theme fades, button press states, and Kairo commands are active." }
+              { author: "System", time: "Beta", text: "Settings is live with Profile, Account, Orbit Plus App (ALPHA), and Orbit Pro (NEW)." }
             ]
           }
         },
@@ -572,7 +1119,7 @@
           code: "SYNTH-99",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "SYNTH-99 online! Watch those messages glide in." }
+              { author: "Kairo", time: "Now", text: "SYNTH-99 online! Type /help for commands or open Settings." }
             ]
           }
         },
@@ -581,7 +1128,7 @@
           code: "SOLAR-01",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Solar 01 is live! Ready for motion." }
+              { author: "Kairo", time: "Now", text: "Solar 01 is live! Ready to chat." }
             ]
           }
         }
@@ -595,7 +1142,15 @@
 
       const state = {
         theme: "dark",
+        motion: true,
         user: null,
+        email: "",
+        status: "Online on Orbit",
+        bio: "Exploring Orbit Beta!",
+        avatarColor: "#5865f2",
+        alphaJoined: false,
+        proActive: false,
+        activeSettingsTab: "profile",
         servers: {},
         activeServerCode: null,
         activeChannel: "general"
@@ -633,22 +1188,115 @@
         });
       }
 
-      function setUser(userName) {
+      function applyMotion(enabled) {
+        state.motion = Boolean(enabled);
+        document.documentElement.setAttribute("data-motion", state.motion ? "on" : "off");
+        safeWriteStorage("orbit_beta_motion", state.motion ? "on" : "off");
+        const btn = document.getElementById("toggleMotionBtn");
+        if (btn) {
+          btn.textContent = state.motion ? "Enabled" : "Disabled";
+          btn.classList.toggle("primary", state.motion);
+        }
+      }
+
+      function syncProfileUI() {
+        const displayName = state.user || "Unknown";
+        const initial = displayName.slice(0, 1).toUpperCase() || "U";
+
+        document.getElementById("currentUserLabel").textContent = displayName;
+        document.getElementById("currentStatusLabel").textContent = state.status || "Online on Orbit";
+
+        const miniAvatar = document.getElementById("userAvatarBadge");
+        miniAvatar.textContent = initial;
+        miniAvatar.style.background = state.avatarColor;
+
+        const previewAvatar = document.getElementById("previewAvatar");
+        previewAvatar.textContent = initial;
+        previewAvatar.style.background = state.avatarColor;
+
+        document.getElementById("previewName").textContent = displayName;
+        document.getElementById("previewStatus").textContent = state.status || "Online on Orbit";
+        document.getElementById("previewBio").textContent = state.bio || "Exploring Orbit Beta!";
+
+        document.getElementById("proMiniBadge").style.display = state.proActive ? "inline-flex" : "none";
+        document.getElementById("previewProTag").style.display = state.proActive ? "inline-flex" : "none";
+        document.getElementById("previewAlphaTag").style.display = state.alphaJoined ? "inline-flex" : "none";
+
+        document.getElementById("accountEmailDisplay").textContent = state.email
+          ? state.email + " (" + displayName + ")"
+          : "Guest session (" + displayName + ")";
+
+        const alphaBtn = document.getElementById("toggleAlphaBtn");
+        const alphaText = document.getElementById("alphaStatusText");
+        alphaBtn.textContent = state.alphaJoined ? "Alpha Active" : "Join Alpha";
+        alphaText.textContent = state.alphaJoined
+          ? "You're in! Orbit Plus App (ALPHA) badge is active on your profile."
+          : "Not joined yet — enable Alpha preview to test early features.";
+
+        const proBtn = document.getElementById("toggleProBtn");
+        const proText = document.getElementById("proStatusText");
+        proBtn.textContent = state.proActive ? "Orbit Pro Active" : "Activate Orbit Pro";
+        proText.textContent = state.proActive
+          ? "Orbit Pro (NEW) is active! Your PRO badge is live in chat."
+          : "Try Orbit Pro free during Beta!";
+
+        document.querySelectorAll("#avatarColorSwatches .swatch").forEach((sw) => {
+          sw.classList.toggle("active", sw.getAttribute("data-color") === state.avatarColor);
+        });
+      }
+
+      function setUser(userName, emailAddr) {
         state.user = userName;
-        document.getElementById("currentUserLabel").textContent = userName || "Unknown";
+        if (typeof emailAddr === "string") {
+          state.email = emailAddr;
+        }
         const signedIn = Boolean(userName);
         document.getElementById("authScreen").style.display = signedIn ? "none" : "flex";
         document.getElementById("appShell").classList.toggle("active", signedIn);
+        syncProfileUI();
         renderAll();
       }
 
-      function makeMessage(author, time, text, animate = true) {
+      function openSettings(tabName) {
+        const target = tabName || state.activeSettingsTab || "profile";
+        document.getElementById("profileNameInput").value = state.user || "Unknown";
+        document.getElementById("profileStatusInput").value = state.status || "";
+        document.getElementById("profileBioInput").value = state.bio || "";
+        syncProfileUI();
+        switchSettingsTab(target);
+        document.getElementById("settingsModal").classList.add("open");
+      }
+
+      function closeSettings() {
+        document.getElementById("settingsModal").classList.remove("open");
+      }
+
+      function switchSettingsTab(tabName) {
+        state.activeSettingsTab = tabName;
+        const titles = {
+          profile: "Profile",
+          account: "Account",
+          plus: "Orbit Plus App (ALPHA)",
+          pro: "Orbit Pro (NEW)"
+        };
+        document.getElementById("settingsHeading").textContent = titles[tabName] || "Settings";
+
+        document.querySelectorAll("[data-settings-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-settings-tab") === tabName);
+        });
+        document.querySelectorAll("[data-settings-panel]").forEach((panel) => {
+          panel.classList.toggle("active", panel.getAttribute("data-settings-panel") === tabName);
+        });
+      }
+
+      function makeMessage(author, time, text, animate = true, isPro = false) {
         return {
           id: nextMsgId++,
           author,
           time,
           text,
-          animate
+          animate,
+          isPro
         };
       }
 
@@ -661,7 +1309,7 @@
           const cloned = JSON.parse(JSON.stringify(PRESET_SERVERS[upperCode]));
           Object.keys(cloned.channels).forEach((ch) => {
             cloned.channels[ch] = cloned.channels[ch].map((m) =>
-              makeMessage(m.author, m.time, m.text, true)
+              makeMessage(m.author, m.time, m.text, true, false)
             );
           });
           state.servers[upperCode] = cloned;
@@ -671,7 +1319,7 @@
             code: upperCode,
             channels: {
               general: [
-                makeMessage("Kairo", "Now", "Created " + cleaned + " (" + upperCode + "). Welcome in!", true)
+                makeMessage("Kairo", "Now", "Created " + cleaned + " (" + upperCode + "). Welcome in!", true, false)
               ]
             }
           };
@@ -689,7 +1337,19 @@
         const who = userName || "Unknown";
 
         if (lower === "/help" || lower === "help" || lower === "commands") {
-          return "Kairo commands: /help, /ping, /joke, /roll, /theme <dark|onyx|ash> — or just chat with me!";
+          return "Kairo commands: /help, /ping, /joke, /roll, /theme <dark|onyx|ash>, /settings, /pro — or chat normally!";
+        }
+
+        if (lower === "/settings" || lower === "settings") {
+          openSettings("profile");
+          return "Opened Settings for you, " + who + "!";
+        }
+
+        if (lower === "/pro") {
+          openSettings("pro");
+          return state.proActive
+            ? "You already have Orbit Pro (NEW) active! Looking sharp with that PRO badge."
+            : "Opened Orbit Pro (NEW) in Settings so you can activate your Pro preview!";
         }
 
         if (lower === "/ping" || lower === "ping") {
@@ -720,7 +1380,7 @@
           return pickRandom([
             "Hey " + who + "! Good to see you in #" + channelName + ".",
             "Yo " + who + "! What are we testing in " + serverName + " today?",
-            "Hello " + who + "! Kairo is awake and ready—type /help if you want commands."
+            "Hello " + who + "! Kairo is awake and ready—type /help or tap Settings anytime."
           ]);
         }
 
@@ -732,24 +1392,16 @@
           return "I'm Kairo, your built-in buddy inside Orbit Beta!";
         }
 
-        if (lower.includes("theme") || lower.includes("dark") || lower.includes("onyx") || lower.includes("ash")) {
-          return "You can switch between Dark, Onyx, and Ash anytime using the top-right buttons or /theme onyx!";
-        }
-
         if (clean.endsWith("?")) {
           return pickRandom([
-            "Ooh, good question (" + clean + ")—in this beta build I'm running locally, so ask me anything or try /help!",
-            "Hmm, let's see! Since I run right inside your browser in Orbit Beta, I don't have live web access yet, but I can roll dice, tell jokes, or switch themes!"
+            "Ooh, good question (" + clean + ")—in this beta build I run right inside your browser, so try /help, /joke, or /settings!",
+            "Hmm, let's see! Since I'm local in Orbit Beta, I can't search the live web yet, but I can roll dice, tell jokes, or open Settings!"
           ]);
-        }
-
-        if (lower.includes("thanks") || lower.includes("thank you") || lower.includes("thx")) {
-          return "Anytime, " + who + "! Keep building cool stuff.";
         }
 
         return pickRandom([
           "Nice! \"" + clean + "\" sounds fun in #" + channelName + ".",
-          "Gotcha, " + who + " — \"" + clean + "\". Want to test another server or try /joke?",
+          "Gotcha, " + who + " — \"" + clean + "\". Want to check out Orbit Pro in Settings or try /joke?",
           "I like that energy! \"" + clean + "\" — what's next for " + serverName + "?"
         ]);
       }
@@ -840,11 +1492,17 @@
           const author = document.createElement("span");
           author.className = "msg-author";
           author.textContent = m.author;
+          meta.appendChild(author);
+
+          if (m.isPro) {
+            const proTag = document.createElement("span");
+            proTag.className = "pill new-pill";
+            proTag.textContent = "PRO";
+            meta.appendChild(proTag);
+          }
 
           const time = document.createElement("span");
           time.textContent = m.time;
-
-          meta.appendChild(author);
           meta.appendChild(time);
 
           const text = document.createElement("div");
@@ -856,7 +1514,7 @@
           msgsEl.appendChild(item);
         });
 
-        msgsEl.scrollTo({ top: msgsEl.scrollHeight, behavior: "smooth" });
+        msgsEl.scrollTo({ top: msgsEl.scrollHeight, behavior: state.motion ? "smooth" : "auto" });
       }
 
       function renderAll() {
@@ -870,19 +1528,72 @@
         });
       });
 
+      document.getElementById("topSettingsBtn").addEventListener("click", () => openSettings("profile"));
+      document.getElementById("sidebarSettingsBtn").addEventListener("click", () => openSettings("profile"));
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+
+      document.getElementById("settingsModal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("settingsModal")) {
+          closeSettings();
+        }
+      });
+
+      document.querySelectorAll("[data-settings-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchSettingsTab(btn.getAttribute("data-settings-tab"));
+        });
+      });
+
+      document.querySelectorAll("#avatarColorSwatches .swatch").forEach((sw) => {
+        sw.addEventListener("click", () => {
+          state.avatarColor = sw.getAttribute("data-color");
+          syncProfileUI();
+        });
+      });
+
+      document.getElementById("saveProfileBtn").addEventListener("click", () => {
+        const newName = document.getElementById("profileNameInput").value.trim() || "Unknown";
+        const newStatus = document.getElementById("profileStatusInput").value.trim() || "Online on Orbit";
+        const newBio = document.getElementById("profileBioInput").value.trim() || "Exploring Orbit Beta!";
+        state.user = newName;
+        state.status = newStatus;
+        state.bio = newBio;
+        syncProfileUI();
+        closeSettings();
+      });
+
+      document.getElementById("toggleMotionBtn").addEventListener("click", () => {
+        applyMotion(!state.motion);
+      });
+
+      document.getElementById("toggleAlphaBtn").addEventListener("click", () => {
+        state.alphaJoined = !state.alphaJoined;
+        syncProfileUI();
+      });
+
+      document.getElementById("toggleProBtn").addEventListener("click", () => {
+        state.proActive = !state.proActive;
+        syncProfileUI();
+      });
+
+      document.getElementById("accountSwitchBtn").addEventListener("click", () => {
+        closeSettings();
+        setUser(null, "");
+      });
+
       document.getElementById("authForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const emailVal = document.getElementById("emailInput").value.trim();
         const displayName = emailVal ? emailVal.split("@")[0] : "Unknown";
-        setUser(displayName);
+        setUser(displayName, emailVal);
       });
 
       document.getElementById("guestBtn").addEventListener("click", () => {
-        setUser("Unknown");
+        setUser("Unknown", "");
       });
 
       document.getElementById("signOutBtn").addEventListener("click", () => {
-        setUser(null);
+        setUser(null, "");
       });
 
       document.getElementById("joinBtn").addEventListener("click", () => {
@@ -918,7 +1629,7 @@
         const replyText = generateKairoReply(text, state.user, targetChannel, server.name);
 
         server.channels[targetChannel].push(
-          makeMessage(state.user || "Unknown", "Just now", text, true)
+          makeMessage(state.user || "Unknown", "Just now", text, true, state.proActive)
         );
 
         input.value = "";
@@ -926,13 +1637,15 @@
 
         window.setTimeout(() => {
           server.channels[targetChannel].push(
-            makeMessage("Kairo", "Just now", replyText, true)
+            makeMessage("Kairo", "Just now", replyText, true, false)
           );
           renderChannelsAndChat();
         }, 350);
       });
 
       applyTheme(safeReadStorage("orbit_beta_theme") || "dark");
+      applyMotion(safeReadStorage("orbit_beta_motion") !== "off");
+      syncProfileUI();
     })();
   </script>
 </body>
