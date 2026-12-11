@@ -463,7 +463,7 @@
       </div>
       <div id="messagesList" class="messages"></div>
       <form id="composerForm" class="composer">
-        <input id="messageInput" type="text" placeholder="Send a message..." autocomplete="off" />
+        <input id="messageInput" type="text" placeholder="Send a message or try /help..." autocomplete="off" />
         <button type="submit" class="primary">Send</button>
       </form>
     </section>
@@ -477,10 +477,10 @@
           code: "ORBIT-LABS",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Welcome to Orbit Labs. Type a message and I will reply." }
+              { author: "Kairo", time: "Now", text: "Hey! Kairo online in Orbit Labs. Say hi, ask a question, or type /help for commands!" }
             ],
             updates: [
-              { author: "System", time: "Beta", text: "Theme switching (Dark, Onyx, Ash) and invite codes are active." }
+              { author: "System", time: "Beta", text: "Theme switching (Dark, Onyx, Ash), invite codes, and Kairo commands are active." }
             ]
           }
         },
@@ -489,7 +489,7 @@
           code: "SYNTH-99",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "SYNTH-99 online. What are you testing today?" }
+              { author: "Kairo", time: "Now", text: "SYNTH-99 online! Ready to test some ideas?" }
             ]
           }
         },
@@ -498,11 +498,17 @@
           code: "SOLAR-01",
           channels: {
             general: [
-              { author: "Kairo", time: "Now", text: "Solar 01 channel #general is ready." }
+              { author: "Kairo", time: "Now", text: "Solar 01 is live! What are we building today?" }
             ]
           }
         }
       };
+
+      const JOKES = [
+        "Why did the developer bring a ladder to the server? Because the ping was way too high!",
+        "Why did the dark-mode app get promoted? Because it had zero glare under pressure!",
+        "What do you call a chat bot that never sleeps? A very caffeinated loop!"
+      ];
 
       const state = {
         theme: "dark",
@@ -511,6 +517,10 @@
         activeServerCode: null,
         activeChannel: "general"
       };
+
+      function pickRandom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
 
       function safeReadStorage(key) {
         try {
@@ -524,7 +534,7 @@
         try {
           window.localStorage.setItem(key, value);
         } catch (_err) {
-          // Ignore storage restrictions in sandboxed/private views
+          // Ignore storage restrictions
         }
       }
 
@@ -563,7 +573,7 @@
                 {
                   author: "Kairo",
                   time: "Now",
-                  text: "Created " + cleaned + " (" + upperCode + "). Say hello!"
+                  text: "Created " + cleaned + " (" + upperCode + "). Welcome in!"
                 }
               ]
             }
@@ -574,6 +584,77 @@
         const channels = Object.keys(state.servers[upperCode].channels || {});
         state.activeChannel = channels.includes("general") ? "general" : (channels[0] || "general");
         renderAll();
+      }
+
+      function generateKairoReply(rawText, userName, channelName, serverName) {
+        const clean = rawText.trim();
+        const lower = clean.toLowerCase();
+        const who = userName || "Unknown";
+
+        if (lower === "/help" || lower === "help" || lower === "commands") {
+          return "Kairo commands: /help, /ping, /joke, /roll, /theme <dark|onyx|ash> — or just chat with me!";
+        }
+
+        if (lower === "/ping" || lower === "ping") {
+          const ms = Math.floor(Math.random() * 28) + 9;
+          return "Pong! Orbit local engine is running super fast (" + ms + "ms) in " + serverName + ".";
+        }
+
+        if (lower === "/joke" || lower.includes("joke")) {
+          return pickRandom(JOKES);
+        }
+
+        if (lower === "/roll" || lower.startsWith("/roll ")) {
+          const rolled = Math.floor(Math.random() * 6) + 1;
+          return who + " rolled a " + rolled + " on a 6-sided die!";
+        }
+
+        if (lower.startsWith("/theme")) {
+          const parts = lower.split(/\s+/);
+          const chosen = parts[1];
+          if (["dark", "onyx", "ash"].includes(chosen)) {
+            applyTheme(chosen);
+            return "Switched Orbit's theme to " + chosen.toUpperCase() + "!";
+          }
+          return "Pick a theme with /theme dark, /theme onyx, or /theme ash.";
+        }
+
+        if (/^(hi|hello|hey|yo|sup|hola|helo)\b/.test(lower)) {
+          return pickRandom([
+            "Hey " + who + "! Good to see you in #" + channelName + ".",
+            "Yo " + who + "! What are we testing in " + serverName + " today?",
+            "Hello " + who + "! Kairo is awake and ready—type /help if you want commands."
+          ]);
+        }
+
+        if (lower.includes("how are you") || lower.includes("how r u") || lower.includes("u good") || lower.includes("you good")) {
+          return "Doing great, " + who + "! Zero bugs in my mood right now. How's your setup going?";
+        }
+
+        if (lower.includes("who are you") || lower.includes("your name")) {
+          return "I'm Kairo, your built-in buddy inside Orbit Beta!";
+        }
+
+        if (lower.includes("theme") || lower.includes("dark") || lower.includes("onyx") || lower.includes("ash")) {
+          return "You can switch between Dark, Onyx, and Ash anytime using the top-right buttons or /theme onyx!";
+        }
+
+        if (clean.endsWith("?")) {
+          return pickRandom([
+            "Ooh, good question (" + clean + ")—in this beta build I'm running locally, so ask me anything or try /help!",
+            "Hmm, let's see! Since I run right inside your browser in Orbit Beta, I don't have live web access yet, but I can roll dice, tell jokes, or switch themes!"
+          ]);
+        }
+
+        if (lower.includes("thanks") || lower.includes("thank you") || lower.includes("thx")) {
+          return "Anytime, " + who + "! Keep building cool stuff.";
+        }
+
+        return pickRandom([
+          "Nice! \"" + clean + "\" sounds fun in #" + channelName + ".",
+          "Gotcha, " + who + " — \"" + clean + "\". Want to test another server or try /joke?",
+          "I like that energy! \"" + clean + "\" — what's next for " + serverName + "?"
+        ]);
       }
 
       function renderServerRail() {
@@ -735,7 +816,10 @@
           server.channels[state.activeChannel] = [];
         }
 
-        server.channels[state.activeChannel].push({
+        const targetChannel = state.activeChannel;
+        const replyText = generateKairoReply(text, state.user, targetChannel, server.name);
+
+        server.channels[targetChannel].push({
           author: state.user || "Unknown",
           time: "Just now",
           text
@@ -745,10 +829,10 @@
         renderChannelsAndChat();
 
         window.setTimeout(() => {
-          server.channels[state.activeChannel].push({
+          server.channels[targetChannel].push({
             author: "Kairo",
             time: "Just now",
-            text: 'Heard "' + text + '" in #' + state.activeChannel + "."
+            text: replyText
           });
           renderChannelsAndChat();
         }, 350);
